@@ -204,6 +204,7 @@ namespace PlaywrightMultiTest
                             new BrowserTypeLaunchPersistentContextOptions
                             {
                                 Headless = false,
+                                IgnoreHTTPSErrors = true,     // the static server's test certificate is trusted only where someone installed it
                                 Args = new[]
                                 {
                                     "--enable-unsafe-webgpu",
