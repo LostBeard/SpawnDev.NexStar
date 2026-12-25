@@ -23,6 +23,8 @@
 		<EnableDefaultCompileItems>true</EnableDefaultCompileItems>
 		<IsPackable>true</IsPackable>
 		<LangVersion>latest</LangVersion>
+		<!-- trimmed and AOT-compiled apps: the analyzers for both run on every build -->
+		<IsAotCompatible>true</IsAotCompatible>
 	</PropertyGroup>
 
 	<ItemGroup>

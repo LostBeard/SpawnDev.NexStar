@@ -45,7 +45,7 @@ namespace SpawnDev.NexStar
         public (double Azimuth, double Altitude) FromMount(double mountAzimuth, double mountAltitude) =>
             (Wrap360(mountAzimuth - AzimuthOffset), Math.Clamp(mountAltitude - AltitudeOffset, -90, 90));
 
-        public string ToJson() => JsonSerializer.Serialize(new Saved(AzimuthOffset, AltitudeOffset, IsSet));
+        public string ToJson() => JsonSerializer.Serialize(new Saved(AzimuthOffset, AltitudeOffset, IsSet), NexStarJson.Default.Saved);
 
         /// <summary>Restores a model from <see cref="ToJson"/>; anything unreadable gives the identity model.</summary>
         public static PointingModel FromJson(string? json)
@@ -54,7 +54,7 @@ namespace SpawnDev.NexStar
             if (string.IsNullOrWhiteSpace(json)) return model;
             try
             {
-                var saved = JsonSerializer.Deserialize<Saved>(json);
+                var saved = JsonSerializer.Deserialize(json, NexStarJson.Default.Saved);
                 if (saved != null && saved.IsSet && double.IsFinite(saved.Az) && double.IsFinite(saved.Alt))
                 {
                     model.AzimuthOffset = saved.Az;
@@ -66,7 +66,7 @@ namespace SpawnDev.NexStar
             return model;
         }
 
-        private sealed record Saved(double Az, double Alt, bool IsSet);
+        internal sealed record Saved(double Az, double Alt, bool IsSet);
 
         private static double Wrap360(double degrees)
         {

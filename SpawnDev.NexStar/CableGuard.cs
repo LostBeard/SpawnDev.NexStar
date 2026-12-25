@@ -1,5 +1,4 @@
 using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace SpawnDev.NexStar
 {
@@ -88,7 +87,7 @@ namespace SpawnDev.NexStar
         public string? UncertainReason { get; set; } = "no cable position recorded yet";
 
         /// <summary>Serialises the state.</summary>
-        public string ToJson() => JsonSerializer.Serialize(this, JsonOptions);
+        public string ToJson() => JsonSerializer.Serialize(this, NexStarJson.Default.CableState);
 
         /// <summary>Reads a state; null if the text is not a usable state.</summary>
         public static CableState? FromJson(string? json)
@@ -96,7 +95,7 @@ namespace SpawnDev.NexStar
             if (string.IsNullOrWhiteSpace(json)) return null;
             try
             {
-                var s = JsonSerializer.Deserialize<CableState>(json, JsonOptions);
+                var s = JsonSerializer.Deserialize(json, NexStarJson.Default.CableState);
                 if (s == null || s.Version != 1 || !double.IsFinite(s.Cumulative)) return null;
                 if (s.LastAzimuth is double a && (!double.IsFinite(a) || a < 0 || a >= 360)) return null;
                 return s;
@@ -106,8 +105,6 @@ namespace SpawnDev.NexStar
                 return null;
             }
         }
-
-        private static readonly JsonSerializerOptions JsonOptions = new() { DefaultIgnoreCondition = JsonIgnoreCondition.Never };
     }
 
     /// <summary>One step of a planned goto: the azimuth to send and the cumulative turn expected when it ends.</summary>
